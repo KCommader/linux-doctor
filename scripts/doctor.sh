@@ -26,7 +26,7 @@ usage() {
     cat << EOF
 Linux Doctor - The Linux Swiss Army Knife
 
-Usage: ./janitor.sh [command] [--dry-run]
+Usage: ./doctor.sh [command] [--dry-run]
 
 Commands (the core ones):
   (no command)   Full tune-up / optimize now (default)
@@ -40,9 +40,9 @@ Options:
   --dry-run      Preview only, no changes
 
 Examples:
-  ./janitor.sh --dry-run
-  ./janitor.sh
-  ./janitor.sh doctor
+  ./doctor.sh --dry-run
+  ./doctor.sh
+  ./doctor.sh doctor
   ./scripts/install.sh
 EOF
 }
@@ -101,7 +101,7 @@ run_doctor() {
     echo "Journal: $(journalctl --disk-usage 2>/dev/null || echo 'N/A')"
     echo ""
     echo "Recommendations:"
-    echo "  - Run ./janitor.sh for a full tune-up"
+    echo "  - Run ./doctor.sh for a full tune-up"
     echo "  - Use --dry-run first if you want to preview"
     echo "  - Run ./scripts/install.sh to make it automatic"
 }

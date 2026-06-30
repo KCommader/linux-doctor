@@ -1,5 +1,5 @@
 #!/bin/bash
-# Common helpers - Linux Janitor Swiss Knife
+# Common helpers - Linux Doctor Swiss Knife
 
 RED='\033[0;31m'
 GREEN='\033[0;32m'

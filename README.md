@@ -17,11 +17,11 @@ Pure Linux. Safe by default (`--dry-run` everywhere). No bloat.
 ## The Commands (the ones that stay)
 
 ```bash
-./scripts/janitor.sh                 # Full tune-up / optimize now (default)
-./scripts/janitor.sh --dry-run       # Preview everything first
-./scripts/janitor.sh analyze         # Show biggest space users
-./scripts/janitor.sh doctor          # Quick health check + recommendations
-./scripts/janitor.sh status          # Current disk + journal status
+./scripts/doctor.sh                 # Full tune-up / optimize now (default)
+./scripts/doctor.sh --dry-run       # Preview everything first
+./scripts/doctor.sh analyze         # Show biggest space users
+./scripts/doctor.sh doctor          # Quick health check + recommendations
+./scripts/doctor.sh status          # Current disk + journal status
 
 ./scripts/install.sh                 # Set up automatic daily runs
 ./scripts/uninstall.sh               # Remove automatic runs
@@ -34,16 +34,16 @@ cd linux-doctor
 chmod +x scripts/*.sh
 
 # See what a full tune-up would do
-./scripts/janitor.sh --dry-run
+./scripts/doctor.sh --dry-run
 
 # Run the actual optimization
-./scripts/janitor.sh
+./scripts/doctor.sh
 
 # Check what's using space
-./scripts/janitor.sh analyze
+./scripts/doctor.sh analyze
 
 # Health check
-./scripts/janitor.sh doctor
+./scripts/doctor.sh doctor
 
 # Make it run automatically every day
 ./scripts/install.sh

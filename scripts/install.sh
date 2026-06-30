@@ -3,8 +3,8 @@
 
 set -e
 
-JANITOR_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-JANITOR_SCRIPT="$JANITOR_DIR/janitor.sh"
+DOCTOR_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+DOCTOR_SCRIPT="$DOCTOR_DIR/doctor.sh"
 
 echo "=== Installing Linux Doctor automatic maintenance ==="
 echo ""
@@ -33,7 +33,7 @@ After=network.target
 
 [Service]
 Type=oneshot
-ExecStart=$JANITOR_SCRIPT
+ExecStart=$DOCTOR_SCRIPT
 User=$USER
 EOF
 
@@ -54,7 +54,7 @@ EOF
     sudo -S -p '' systemctl enable --now linux-doctor.timer 2>/dev/null || true
     echo "✓ Automatic daily tune-up installed (systemd timer)"
 else
-    (crontab -l 2>/dev/null | grep -v linux-doctor; echo "0 3 * * * $JANITOR_SCRIPT >> ~/.local/share/linux-doctor.log 2>&1") | crontab -
+    (crontab -l 2>/dev/null | grep -v linux-doctor; echo "0 3 * * * $DOCTOR_SCRIPT >> ~/.local/share/linux-doctor.log 2>&1") | crontab -
     echo "✓ Automatic daily tune-up installed (cron)"
 fi
 
@@ -63,6 +63,6 @@ echo "Installation complete."
 echo "Linux Doctor will now run automatically every day."
 echo ""
 echo "Manual commands:"
-echo "  $JANITOR_SCRIPT                 # Full tune-up now"
-echo "  $JANITOR_SCRIPT --dry-run       # Preview"
-echo "  $JANITOR_SCRIPT doctor          # Health check"
+echo "  $DOCTOR_SCRIPT                 # Full tune-up now"
+echo "  $DOCTOR_SCRIPT --dry-run       # Preview"
+echo "  $DOCTOR_SCRIPT doctor          # Health check"
