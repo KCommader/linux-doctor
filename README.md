@@ -1,3 +1,5 @@
+![Linux Doctor](assets/linux-doctor-logo.jpg)
+
 # Linux Doctor
 
 **The Linux Swiss Army Knife**
